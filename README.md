@@ -170,4 +170,4 @@ formineでは準備期間を確保するために、何日前から通知する�
 https://www.figma.com/design/MGJfkc1QbhnDlx8AkYw4U6/For_mine?node-id=0-1&p=f&t=YjYr3IvvrS0tawZZ-0
 
 ### ER図（MVP時）
-![alt text](image.png)
+![alt text](image-1.png)
