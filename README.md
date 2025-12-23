@@ -34,28 +34,16 @@ formineでは準備期間を確保するために、何日前から通知する�
 毎日、隔日、週など頻度を選べることで、ユーザーは自分の忙しさに合わせて通知を調節できます。通知が多くて嫌になったり、少なすぎて忘れたり、という両方を避けられます。
 
 ## 機能候補
-### MVP（優先）
-- LINEログイン（ログインdeviseで、ログイン後連携する形にするかも）
+### MVP
 
-- 記念日CRUD（タイトル・日付・毎年/1回（この機能はいらないかも））
+- ユーザー登録
 
-- 通知ルール設定（ユーザーに1つ）
+- ログイン・ログアウト（devise）
 
-    - 何日前から / 頻度（毎日・隔日・週）※時刻は00:00固定（MVP時飲み）（記念日と同じ画面で可能に）
+- 記念日CRUD(タイトル、日付)
 
-- 毎日00:00のLINEまとめ通知
+- パートナーCRUD（名前、性別、関係性、職業、年齢、すきのこと、嫌いなこと、趣味、最大予算、最低予算）
 
-    - 対象の記念日を1通にまとめて送る(MVPではまとめてではなく、一通ごとに変更の可能性あり)
-
-   
-### MVP+(優先終了後着手、本リリースの時に移動も想定)
-- LINE連携コード方式（通知の宛先紐付けを堅くする）（状況によっては不要に）
-
-- パートナー情報（1人）登録
-
-- プレゼント提案ボタン（テンプレ候補表示）
-
-- アプリへのリンク付き（記念日の通知再登録誘導）
 
 ### 本リリースで実装する機能
 1) 認証・連携（安全に運用できる状態）
@@ -180,3 +168,42 @@ formineでは準備期間を確保するために、何日前から通知する�
 ## 画面遷移図
 
 https://www.figma.com/design/MGJfkc1QbhnDlx8AkYw4U6/For_mine?node-id=0-1&p=f&t=YjYr3IvvrS0tawZZ-0
+
+### ER図（MVP時）
+![alt text](image.png)
+
+
+###　テーブル詳細（MVP時）
+#### users アプリの利用者
+ - name(string):ユーザー名
+ - email(string):ログイン用メールアドレス/ユニーク制約
+ - encrypted_password(string):ハッシュ化されたパスワード
+ - reset_password_token(string):パスワード再設定リンクに入れる使い捨てトークン
+ - reset_password_sent(datetime):再設定メールを送った時刻
+ - remember_created_at(datetime):ロウイン状態維持のためのトークンを作られた時刻
+ - created_at(datetime):ユーザー情報が作られた時刻
+ - updated_at(datetime):ユーザ情報が更新された時刻
+
+
+#### aniversary  記念日情報
+- user_id(bigint):FK
+- title(string):記念日名
+- aniversary_date(datetime):記念日
+- created_at(datetime):ユーザー情報が作られた時刻
+- updated_at(datetime):ユーザ情報が更新された時刻
+
+
+#### partner 大切な人情報
+- user_id(bigint):FK
+- name(string):パートナー名（A子）
+- sex(string):性別（男、女など）
+- relation(string):関係性（彼氏/彼女など）
+- job(string)
+- age(int):年齢（2６）
+- likes(string　or jsonb)：好きなもの(散歩、散歩とランニング)
+- dislikes(string　or jsonb)：嫌いなもの（散歩、散歩とランニング）
+- hobbies(string　or jsonb):趣味（散歩、散歩とランニング）
+- budget_max(int):予算上限（5000）
+- budget_mit(int):予算下限（2000）
+- created_at(datetime):ユーザー情報が作られた時刻
+- updated_at(datetime):ユーザ情報が更新された時刻
